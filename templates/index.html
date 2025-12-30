@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Crypto Price Tracker</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <h1>Crypto Price Tracker 💰</h1>
+    <form method="post">
+        <label for="coin">Enter cryptocurrency ID (e.g., bitcoin, ethereum):</label>
+        <input type="text" name="coin" id="coin" required>
+        <button type="submit">Get Price</button>
+    </form>
+
+    {% if crypto_data %}
+        {% if crypto_data.error %}
+            <p class="error">{{ crypto_data.error }}</p>
+        {% else %}
+            <div class="result">
+                <img src="{{ crypto_data.image }}" width="100">
+                <h2>{{ crypto_data.name }} ({{ crypto_data.symbol.upper() }})</h2>
+                <p>Current Price: ${{ crypto_data.price }}</p>
+                <p>Market Cap: ${{ crypto_data.market_cap }}</p>
+                <p>Rank: {{ crypto_data.rank }}</p>
+            </div>
+        {% endif %}
+    {% endif %}
+</body>
+</html>
